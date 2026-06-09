@@ -9,11 +9,13 @@ st.title("🎬 AI Video Script Generator")
 st.markdown("Upload a reference image and describe your video to get a 60-second, scene-by-scene script with generation prompts and Hindi audio.")
 
 # --- Sidebar for API Key ---
-with st.sidebar:
-    st.header("⚙️ Configuration")
-    api_key = st.text_input("Enter your Gemini API Key:", type="password")
-    st.markdown("[Get your API key here](https://aistudio.google.com/app/apikey)")
-
+if "GEMINI_API_KEY" in st.secrets:
+    api_key = st.secrets["GEMINI_API_KEY"]
+else:
+    with st.sidebar:
+        st.header("⚙️ Configuration")
+        api_key = st.text_input("Enter your Gemini API Key:", type="password")
+        st.markdown("[Get your API key here](https://aistudio.google.com/app/apikey)")
 # --- Main Interface ---
 col1, col2 = st.columns([1, 1])
 
